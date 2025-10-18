@@ -1,0 +1,63 @@
+<?php
+namespace App\Controllers;
+use App\Models\TareaModel;
+
+class Tareas extends BaseController
+{
+    public function index()
+    {
+        $model = new TareaModel();
+        $data = [
+            'tareas' => $model->findAll(),
+            'titulo' => 'Sistema de Tareas'
+        ];
+        return view('tareas/index', $data);
+    }
+
+    public function crear()
+    {
+        $data = ['titulo' => 'Crear Nueva Tarea'];
+        return view('tareas/crear', $data);
+    }
+
+    public function guardar()
+    {
+        $model = new TareaModel();
+        $data = [
+            'titulo' => $this->request->getPost('titulo'),
+            'descripcion' => $this->request->getPost('descripcion'),
+            'estado' => 'pendiente'
+        ];
+        $model->insert($data);
+        return redirect()->to('/tareas');
+    }
+
+    public function editar($id)
+    {
+        $model = new TareaModel();
+        $data = [
+            'tarea' => $model->find($id),
+            'titulo' => 'Editar Tarea'
+        ];
+        return view('tareas/editar', $data);
+    }
+
+    public function actualizar($id)
+    {
+        $model = new TareaModel();
+        $data = [
+            'titulo' => $this->request->getPost('titulo'),
+            'descripcion' => $this->request->getPost('descripcion'),
+            'estado' => $this->request->getPost('estado')
+        ];
+        $model->update($id, $data);
+        return redirect()->to('/tareas');
+    }
+
+    public function eliminar($id)
+    {
+        $model = new TareaModel();
+        $model->delete($id);
+        return redirect()->to('/tareas');
+    }
+}
